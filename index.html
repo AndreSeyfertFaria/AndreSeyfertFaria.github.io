@@ -24,6 +24,10 @@
             padding: 0;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             font-family: 'IBM Plex Sans', sans-serif;
             background-color: var(--bg-color);
@@ -361,7 +365,9 @@
         }
 
         @media (max-width: 600px) {
-            .nav-links { display: none; }
+            nav { padding: 1rem; flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
+            .nav-links { gap: 1rem; }
+            .nav-links a { font-size: 0.8rem; }
             .hero-subtitle { font-size: 1.1rem; }
         }
     </style>
@@ -371,7 +377,7 @@
     <nav>
         <a href="#" class="nav-brand">Andre<span style="color:var(--accent-color)">.</span>Seyfert</a>
         <div class="nav-links">
-            <a href="#about">About</a>
+            <a href="#hero">About</a>
             <a href="#stack">Stack</a>
             <a href="#projects">Projects</a>
             <a href="#contact">Contact</a>
@@ -379,14 +385,8 @@
     </nav>
 
     <header id="hero">
-        <div class="hero-content fade-in">
-            <h1>Andre Trentin Seyfert</h1>
-            <div class="hero-title">Data Engineer</div>
-            <p class="hero-subtitle">Building modern data infrastructure — CDC pipelines, lakehouses, and real-time analytics.</p>
-            <div class="cta-buttons">
-                <a href="#projects" class="btn btn-primary">View Projects</a>
-                <a href="https://github.com/AndreSeyfertFaria" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub</a>
-            </div>
+        <div class="hero-content fade-in" id="hero-content-container">
+            <!-- Populated by JS -->
         </div>
     </header>
 
@@ -394,146 +394,100 @@
         <!-- Stack Section -->
         <section id="stack" class="container fade-in">
             <h2 class="section-title">Stack</h2>
-            <div class="stack-grid">
-                
-                <div class="stack-category">
-                    <h3>Ingestion & Streaming</h3>
-                    <div class="badges">
-                        <span class="badge">Apache Kafka</span>
-                        <span class="badge">Debezium</span>
-                        <span class="badge">Kafka Connect</span>
-                    </div>
-                </div>
-
-                <div class="stack-category">
-                    <h3>Storage & Lakehouse</h3>
-                    <div class="badges">
-                        <span class="badge">Apache Iceberg</span>
-                        <span class="badge">Delta Lake</span>
-                        <span class="badge">LocalStack S3</span>
-                        <span class="badge">Parquet</span>
-                    </div>
-                </div>
-
-                <div class="stack-category">
-                    <h3>Query Engine</h3>
-                    <div class="badges">
-                        <span class="badge">Trino</span>
-                        <span class="badge">Apache Hive Metastore</span>
-                    </div>
-                </div>
-
-                <div class="stack-category">
-                    <h3>Transformation</h3>
-                    <div class="badges">
-                        <span class="badge">dbt (data build tool)</span>
-                        <span class="badge">SQL</span>
-                    </div>
-                </div>
-
-                <div class="stack-category">
-                    <h3>Orchestration</h3>
-                    <div class="badges">
-                        <span class="badge">Apache Airflow</span>
-                    </div>
-                </div>
-
-                <div class="stack-category">
-                    <h3>Infrastructure</h3>
-                    <div class="badges">
-                        <span class="badge">Terraform</span>
-                        <span class="badge">Docker</span>
-                        <span class="badge">Docker Compose</span>
-                    </div>
-                </div>
-
-                <div class="stack-category">
-                    <h3>Monitoring & Quality</h3>
-                    <div class="badges">
-                        <span class="badge">Elementary</span>
-                        <span class="badge">dbt tests</span>
-                    </div>
-                </div>
-
-                <div class="stack-category">
-                    <h3>Visualization</h3>
-                    <div class="badges">
-                        <span class="badge">Apache Superset</span>
-                        <span class="badge">Streamlit</span>
-                    </div>
-                </div>
-
-                <div class="stack-category">
-                    <h3>Languages</h3>
-                    <div class="badges">
-                        <span class="badge">Python</span>
-                        <span class="badge">SQL</span>
-                    </div>
-                </div>
-
+            <div class="stack-grid" id="stack-grid-container">
+                <!-- Populated by JS -->
             </div>
         </section>
 
         <!-- Projects Section -->
         <section id="projects" class="container fade-in">
             <h2 class="section-title">Projects</h2>
-            <div class="projects-grid">
-
-                <!-- Project 1 -->
-                <div class="project-card">
-                    <span class="project-status status-live">Live</span>
-                    <h3 class="project-title">On-Premise Logistics Lakehouse</h3>
-                    <p class="project-desc">End-to-end data lakehouse simulating a real-time logistics operation. PostgreSQL CDC via Debezium → Kafka → S3 → Trino. Full dbt transformation pipeline (staging → silver → gold) with incremental materializations, data quality via Elementary, and analytical dashboards on Apache Superset.</p>
-                    <div class="project-tech badges">
-                        <span class="badge">PostgreSQL</span>
-                        <span class="badge">Debezium</span>
-                        <span class="badge">Kafka</span>
-                        <span class="badge">LocalStack S3</span>
-                        <span class="badge">Trino</span>
-                        <span class="badge">dbt</span>
-                        <span class="badge">Elementary</span>
-                        <span class="badge">Superset</span>
-                        <span class="badge">Terraform</span>
-                        <span class="badge">Docker</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="https://github.com/AndreSeyfertFaria/onpremise-lakehouse" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub</a>
-                        <a href="https://github.com/AndreSeyfertFaria/onpremise-lakehouse#readme" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Details</a>
-                    </div>
-                </div>
-
-                <!-- Project 2 Placeholder -->
-                <div class="project-card placeholder">
-                    <span class="project-status status-coming">Coming Soon</span>
-                    <h3 class="project-title">Next Project</h3>
-                    <p class="project-desc">More projects coming soon.</p>
-                    <div class="project-tech badges">
-                        <span class="badge">...</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="#" class="btn btn-secondary" style="pointer-events: none; opacity: 0.5;">GitHub</a>
-                        <a href="#" class="btn btn-primary" style="pointer-events: none; opacity: 0.5;">Details</a>
-                    </div>
-                </div>
-
+            <div class="projects-grid" id="projects-grid-container">
+                <!-- Populated by JS -->
             </div>
         </section>
-
     </main>
 
     <!-- Footer / Contact Section -->
     <footer id="contact" class="fade-in">
-        <div class="contact-links">
-            <a href="https://linkedin.com/in/andre-seyfert-faria" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            <a href="https://github.com/AndreSeyfertFaria" target="_blank" rel="noopener noreferrer">GitHub</a>
-            <a href="mailto:andreseyfertfaria@gmail.com">Email</a>
+        <div class="contact-links" id="contact-links-container">
+            <!-- Populated by JS -->
         </div>
-        <p class="copyright">© 2026 Andre Trentin Seyfert</p>
+        <p class="copyright" id="copyright-text"></p>
     </footer>
 
+    <!-- Load data first -->
+    <script src="data.js"></script>
+
     <script>
-        // Intersection Observer for fade-in animations on scroll
         document.addEventListener('DOMContentLoaded', () => {
+            if (typeof portfolioData !== 'undefined') {
+                renderHero(portfolioData.hero);
+                renderStack(portfolioData.stack);
+                renderProjects(portfolioData.projects);
+                renderContact(portfolioData.contact);
+            } else {
+                console.error("portfolioData is not defined. Make sure data.js is loaded correctly.");
+            }
+
+            setupObserver();
+        });
+
+        function renderHero(data) {
+            const container = document.getElementById('hero-content-container');
+            container.innerHTML = `
+                <h1>${data.name}</h1>
+                <div class="hero-title">${data.title}</div>
+                <p class="hero-subtitle">${data.subtitle}</p>
+                <div class="cta-buttons">
+                    <a href="#projects" class="btn btn-primary">View Projects</a>
+                    <a href="${data.github_url}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub</a>
+                </div>
+            `;
+        }
+
+        function renderStack(data) {
+            const container = document.getElementById('stack-grid-container');
+            container.innerHTML = data.map(category => `
+                <div class="stack-category">
+                    <h3>${category.category}</h3>
+                    <div class="badges">
+                        ${category.items.map(item => `<span class="badge">${item}</span>`).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderProjects(data) {
+            const container = document.getElementById('projects-grid-container');
+            container.innerHTML = data.map(project => `
+                <div class="project-card ${project.is_placeholder ? 'placeholder' : ''}">
+                    <span class="project-status ${project.status_class}">${project.status}</span>
+                    <h3 class="project-title">${project.title}</h3>
+                    <p class="project-desc">${project.description}</p>
+                    <div class="project-tech badges">
+                        ${project.technologies.map(tech => `<span class="badge">${tech}</span>`).join('')}
+                    </div>
+                    <div class="project-links">
+                        <a href="${project.github_url}" ${project.is_placeholder ? 'style="pointer-events: none; opacity: 0.5;"' : 'target="_blank" rel="noopener noreferrer"'} class="btn btn-secondary">GitHub</a>
+                        <a href="${project.details_url}" ${project.is_placeholder ? 'style="pointer-events: none; opacity: 0.5;"' : 'target="_blank" rel="noopener noreferrer"'} class="btn btn-primary">Details</a>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderContact(data) {
+            const linksContainer = document.getElementById('contact-links-container');
+            linksContainer.innerHTML = `
+                <a href="${data.linkedin_url}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="${data.github_url}" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="mailto:${data.email}">Email</a>
+            `;
+            document.getElementById('copyright-text').textContent = `© ${data.copyright_year} ${data.copyright_name}`;
+        }
+
+        // Intersection Observer for fade-in animations on scroll
+        function setupObserver() {
             const observerOptions = {
                 root: null,
                 rootMargin: '0px',
@@ -552,17 +506,7 @@
             document.querySelectorAll('.fade-in').forEach(element => {
                 observer.observe(element);
             });
-        });
-    </script>
-</body>
-</html>
-                });
-            }, observerOptions);
-
-            document.querySelectorAll('.fade-in').forEach(element => {
-                observer.observe(element);
-            });
-        });
+        }
     </script>
 </body>
 </html>
